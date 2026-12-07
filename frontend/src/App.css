@@ -1,0 +1,178 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #263247;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: #243b64;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.upload-card,
+.result-card,
+.classes {
+  background: white;
+  padding: 28px;
+  margin-bottom: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  text-align: center;
+}
+
+.upload-card h2,
+.result-card h2,
+.classes h2 {
+  margin-bottom: 15px;
+}
+
+.upload-card p {
+  margin-bottom: 20px;
+  color: #64748b;
+}
+
+.upload-button {
+  display: inline-block;
+  background: #315da8;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.preview {
+  margin: 25px auto;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  background: #315da8;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.reset {
+  background: #64748b;
+}
+
+.result-card h3 {
+  font-size: 28px;
+  color: #315da8;
+  margin: 15px 0;
+}
+
+.probability {
+  margin: 18px 0;
+  text-align: left;
+}
+
+.probability span {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.probability span:nth-child(2) {
+  float: right;
+}
+
+.progress {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #315da8;
+}
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.class-grid div {
+  background: #edf2fa;
+  padding: 25px 10px;
+  border-radius: 10px;
+  font-size: 30px;
+}
+
+.class-grid h3 {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .class-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
