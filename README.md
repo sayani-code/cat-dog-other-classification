@@ -2,32 +2,54 @@
 
 ## 📌 Project Overview
 
-This project uses a Convolutional Neural Network (CNN) to classify animal images into three categories:
+This project uses Deep Learning and Convolutional Neural Networks (CNN) to classify animal images into three categories:
 
 - Cat
 - Dog
 - Other
 
-The model is developed using Python and TensorFlow/Keras with the Animals-10 dataset.
+The project is developed using Python and TensorFlow/Keras in Google Colab. Two models were developed and evaluated: a custom CNN model and a MobileNetV2 transfer learning model.
+
+The MobileNetV2 model achieved better classification performance and was selected as the final trained model.
 
 ## 🎯 Project Objectives
 
-- Build a CNN-based image classification model.
-- Preprocess and organize animal images into three classes.
-- Train a deep learning model to recognize animal categories.
-- Evaluate the model's classification performance.
+- Build a CNN-based animal image classification system.
+- Organize animal images into three target classes.
+- Preprocess images for deep learning.
+- Develop and train a custom CNN model.
+- Apply transfer learning using MobileNetV2.
+- Compare the performance of both models.
+- Evaluate model performance using test data.
+- Develop a Flask backend API for image prediction.
+- Develop a React-based frontend interface.
 
 ## 📂 Dataset
 
-**Dataset:** [Animals-10 Dataset](https://www.kaggle.com/datasets/alessiocorrado99/animals10)
+**Dataset:** Animals-10 Dataset
 
-The original dataset contains 10 animal categories. They are grouped into three target classes:
+The dataset is organized into three target classes:
 
-| Target Class | Original Categories |
+| Target Class | Description |
 |---|---|
-| Cat | Gatto |
-| Dog | Cane |
-| Other | Cavallo, Pecora, Elefante, Scoiattolo, Gallina, Ragno, Mucca, Farfalla |
+| Cat | Images of cats |
+| Dog | Images of dogs |
+| Other | Images of other animals |
+
+### Dataset Directory
+
+```text
+dataset/
+├── cat/
+├── dog/
+└── other/
+```
+
+**Class Names Used in the Model:**
+
+```python
+class_names = ["Cat", "Dog", "Other"]
+```
 
 ## 🛠️ Technologies Used
 
@@ -35,74 +57,295 @@ The original dataset contains 10 animal categories. They are grouped into three 
 - Google Colab
 - TensorFlow
 - Keras
+- MobileNetV2
 - NumPy
 - Matplotlib
 - Scikit-learn
+- Flask
+- Flask-CORS
+- React.js
+- Vite
+- JavaScript
+- HTML
+- CSS
 - GitHub
 
 ## 🧠 CNN Architecture
 
-The CNN model contains:
+The project uses two different deep learning approaches.
 
-- 3 Convolutional layers
-- 3 MaxPooling layers
-- 1 Flatten layer
-- 1 Dense hidden layer with 128 neurons
-- 1 Dropout layer
-- 1 Softmax output layer with 3 neurons
+### 1. Custom CNN Model
 
-**Total trainable parameters:** 3,305,027
+The custom CNN model was developed for three-class animal image classification.
 
-## 📊 Dataset Preparation
+**Test Accuracy:** 74.76%
 
-The dataset was divided into:
+### 2. MobileNetV2 Model
 
-- 70% Training
-- 15% Validation
-- 15% Testing
+MobileNetV2 was used through transfer learning to improve classification performance.
 
-Images were resized to 128 × 128 pixels and normalized to the range 0–1.
+**Model Configuration:**
 
-## 🚧 Project Progress
+- Pretrained MobileNetV2 base model
+- Frozen pretrained base model
+- Input image size: 160 × 160 pixels
+- Global Average Pooling layer
+- Dropout layer
+- Dense hidden layer with 128 neurons
+- Dropout layer
+- Softmax output layer with 3 neurons
 
-- [x] Download Animals-10 dataset
-- [x] Organize images into Cat, Dog and Other classes
-- [x] Preprocess images
-- [x] Split dataset into training, validation and testing sets
-- [x] Create and compile CNN architecture
-- [x] Calculate class weights
-- [x] Configure training callbacks
-- [ ] Complete CNN model training
-- [ ] Evaluate model performance
-- [ ] Generate confusion matrix and classification report
-- [ ] Test predictions on new images
+**Best Validation Accuracy:** 98.12%
+
+**Test Accuracy:** 97.91%
+
+## 📊 Model Performance
+
+The performance of the two models was compared using test accuracy.
+
+| Model | Test Accuracy |
+|---|---:|
+| Custom CNN | 74.76% |
+| MobileNetV2 | 97.91% |
+
+MobileNetV2 achieved better test accuracy than the custom CNN model and was selected as the final model.
+
+## 🖼️ Image Preprocessing
+
+The input images are processed before being passed to the model.
+
+- Convert images to RGB format.
+- Resize images to 160 × 160 pixels.
+- Convert image data into NumPy arrays.
+- Use floating-point image data.
+- Apply pixel rescaling using:
+
+```python
+tf.keras.layers.Rescaling(1.0 / 127.5, offset=-1)
+```
+
+This rescales pixel values from the range 0–255 to approximately -1 to 1.
+
+## 💾 Saved Model
+
+The trained MobileNetV2 model is saved in Keras format.
+
+**Model Filename:**
+
+```text
+mobilenetv2_best_model.keras
+```
+
+**Google Drive Location:**
+
+```text
+Cat_Dog_Other_Project/
+└── models/
+    └── mobilenetv2_best_model.keras
+```
+
+**Backend Model Location:**
+
+```text
+backend/
+└── models/
+    └── mobilenetv2_best_model.keras
+```
+
+## 🚀 Backend Development
+
+The backend is developed using Python and Flask.
+
+It loads the trained MobileNetV2 model and provides an API for animal image classification.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Checks whether the API is running |
+| POST | `/predict` | Accepts an image and returns a prediction |
+
+### Prediction Process
+
+1. Receive an uploaded image.
+2. Convert the image to RGB format.
+3. Resize the image to 160 × 160 pixels.
+4. Convert the image into a NumPy array.
+5. Pass the image to the trained model.
+6. Identify the predicted class.
+7. Return the prediction, confidence and class probabilities as JSON.
+
+### Example API Response
+
+```json
+{
+  "prediction": "Cat",
+  "confidence": 0.98,
+  "probabilities": {
+    "Cat": 0.98,
+    "Dog": 0.01,
+    "Other": 0.01
+  }
+}
+```
+
+*Note: The values above are illustrative examples, not actual recorded prediction results.*
+
+## 💻 Frontend Development
+
+The frontend is developed using React.js and Vite.
+
+It provides a user interface for selecting an animal image and displaying classification results.
+
+Frontend features include:
+
+- Image selection interface
+- Image preview
+- Prediction interface
+- Result display area
+- Reset functionality
+
+The frontend production build has completed successfully.
+
+## 🔗 Frontend and Backend Integration
+
+The frontend and backend have been developed as separate components.
+
+- [x] Develop React frontend
+- [x] Build Flask backend API
+- [x] Configure image prediction endpoint
+- [x] Start Flask backend successfully
+- [x] Complete frontend production build
+- [ ] Verify image upload from frontend to backend
+- [ ] Verify successful prediction response through the frontend
+- [ ] Verify prediction result display in the frontend
+
+**Integration Status:** End-to-end frontend and backend prediction has not yet been fully verified.
+
+The Flask root endpoint responded successfully. However, a successful image upload and prediction through the frontend has not yet been confirmed.
 
 ## 📁 Project Structure
 
 ```text
-Cat_Dog_Other_Project/
+cat-dog-other-classification/
 │
-├── dataset/
-│   ├── cat/
-│   ├── dog/
-│   └── other/
+├── backend/
+│   ├── app.py
+│   └── models/
+│       ├── .gitkeep
+│       └── mobilenetv2_best_model.keras
 │
-├── models/
-├── results/
-└── Cat_Dog_Other_Classification.ipynb
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx
+│       ├── App.css
+│       └── main.jsx
+│
+├── Cat_Dog_Other_Classification.ipynb
+│
+└── README.md
 ```
 
 ## 🚀 How to Run
 
-1. Open the notebook in Google Colab.
-2. Download the Animals-10 dataset using KaggleHub.
-3. Run the dataset preparation and preprocessing cells.
-4. Build and compile the CNN model.
-5. Train the model and evaluate its performance.
+### 1. Run the Notebook
+
+1. Open `Cat_Dog_Other_Classification.ipynb` in Google Colab.
+2. Mount Google Drive.
+3. Access the prepared dataset.
+4. Run the model development and evaluation cells.
+
+### 2. Run the Backend
+
+Install the required packages:
+
+```bash
+pip install flask flask-cors tensorflow numpy pillow
+```
+
+Start the Flask application from the project root:
+
+```bash
+python backend/app.py
+```
+
+The backend is configured to run on port `5000`.
+
+### 3. Run the Frontend
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## 🚧 Project Progress
+
+- [x] Prepare animal image dataset
+- [x] Organize images into Cat, Dog and Other classes
+- [x] Preprocess images
+- [x] Develop custom CNN architecture
+- [x] Train and evaluate custom CNN model
+- [x] Develop MobileNetV2 transfer learning model
+- [x] Train and evaluate MobileNetV2 model
+- [x] Compare model performance
+- [x] Save the best MobileNetV2 model
+- [x] Develop Flask backend API
+- [x] Develop React frontend
+- [x] Complete frontend production build
+- [ ] Verify complete frontend-backend prediction workflow
+- [ ] Test predictions through the complete application
+
+## ⚠️ Project Limitations
+
+- The model currently supports three classes: Cat, Dog and Other.
+- Prediction accuracy may vary for unclear, blurry or unfamiliar images.
+- The Other category contains different types of animals.
+- Complete frontend-backend integration is still pending verification.
+- A temporary Google Colab URL is not a permanent deployment URL.
+
+## 🔮 Future Improvements
+
+- Complete end-to-end frontend and backend integration.
+- Test the application with new animal images.
+- Improve prediction reliability.
+- Add confusion matrix and classification report.
+- Deploy the application using a permanent hosting service.
+- Improve frontend user experience.
+- Add more animal categories in future versions.
 
 ## 👩‍💻 Project Status
 
-**Currently in development.** Model training and evaluation are in progress.
+**Model Development and Evaluation: Completed**
+
+**Backend Development: Completed**
+
+**Frontend Development: Completed**
+
+**Frontend and Backend Integration: Pending Verification**
+
+The MobileNetV2 model achieved a test accuracy of 97.91%, making it the best-performing model in this project.
 
 ---
 
